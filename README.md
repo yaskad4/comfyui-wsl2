@@ -350,14 +350,19 @@ Crear el archivo en la carpeta de tu usuario de Windows:
 C:\Users\TU_USUARIO\.wslconfig
 ```
 
-Contenido (ajustá los valores a tu PC):
+Contenido (ajustá los 3 primeros valores segun tu PC):
 
 ```ini
 [wsl2]
-memory=48GB
+memory=40GB
 processors=12
-swap=64GB
-localhostForwarding=true
+swap=32GB
+networkingMode=mirrored
+dnsTunneling=true
+autoProxy=true
+
+[experimental]
+hostAddressLoopbak=true
 ```
 
 > ⚠️ El archivo debe llamarse EXACTAMENTE `.wslconfig` — **NO** `.wslconfig.txt`.
@@ -377,7 +382,7 @@ Verificar dentro de Ubuntu:
 free -h
 ```
 
-Debe mostrar ~48 GiB de RAM y ~64 GiB de Swap (o los valores que hayas puesto).
+Debe mostrar ~40 GiB de RAM y ~32 GiB de Swap (o los valores que hayas puesto).
 
 ---
 
